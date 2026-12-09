@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: yoma-postgres
+    environment:
+      POSTGRES_USER: yoma
+      POSTGRES_PASSWORD: yoma_pass
+      POSTGRES_DB: yoma_analytics
+    ports:
+      - "5433:5432"
+    volumes:
+      - yoma_pgdata:/var/lib/postgresql/data
+
+volumes:
+  yoma_pgdata:
